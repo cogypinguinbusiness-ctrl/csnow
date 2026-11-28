@@ -1,6 +1,6 @@
 # csnow
 csnow is a lightweight terminal snowfall animation written in pure C. It creates randomly positioned falling snowflakes.
 
-## Demo
+<h2>Demo</h2>
 
-![csnow snowfall animation](./assets/csnow.gif)
+<img src="./assets/csnow.gif" alt="csnow snowfall animation">
