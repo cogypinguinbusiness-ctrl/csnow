@@ -3,4 +3,4 @@ csnow is a lightweight terminal snowfall animation written in pure C. It creates
 
 ## Demo
 
-![csnow snowfall animation](assets/csnow.gif)
+![csnow snowfall animation](./assets/csnow.gif)
