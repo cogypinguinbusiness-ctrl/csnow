@@ -43,3 +43,9 @@ csnow [NUMBER] [OPTION]
 |---|---|
 | `--help` | Display usage information |
 | `--version` | Display the current version |
+
+## About
+
+The project is still in its early stages and has plenty of room for improvement. I plan to keep working on it and add new features over time.
+
+If you'd like to contribute or have ideas for improving the project, feel free to do so. All contributions are welcome!
