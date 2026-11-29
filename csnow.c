@@ -3,6 +3,11 @@
 #include <time.h>
 #include <windows.h>
 #include <string.h>
+#define g  "\033[32m" //green
+#define r    "\033[31m" //red
+#define dg "\033[38;5;22m" //dark green
+#define b  "\033[38;5;130m" //brown
+#define reset  "\033[0m"
 
 typedef struct {
     int  x;
@@ -11,6 +16,59 @@ typedef struct {
     char shape;
 
 } init_flakes;
+
+
+typedef struct {
+    int x;
+    int y;
+    int w;
+    int h;
+    char shape[10][20];
+
+} tree;
+
+void draw_tree(int w,int h){
+        tree tree = {
+    .w = 20,
+    .h = 10,
+    .shape = {
+        "        *",
+        "      /**o\\",
+        "     /*****\\",
+        "    /**o****\\",
+        "   /*********\\",
+        "  /***********\\",
+        " /o********o***\\",
+        "/****************\\",
+        "       mmmm ",
+        "       mmmm  "
+    }
+};
+    tree.x = w / 2 - 10;
+    int fuck_off = h - tree.h;
+    tree.y = fuck_off;
+    for (int i = 0; i < tree.h; i++) {
+        printf("\033[%d;1H", tree.y + i + 1);
+        for (int s = 0; s < tree.x; s++) {
+            printf(" ");
+        }
+        for (int j = 0; tree.shape[i][j] != '\0'; j++) {
+            if(tree.shape[i][j]=='*'){
+                printf("%s%c%s",dg,tree.shape[i][j],reset);
+            }else if(tree.shape[i][j]=='m'){
+                printf("%s%c%s",b,tree.shape[i][j],reset);
+            }else if(tree.shape[i][j]=='o'){
+                printf("%s%c%s",r,tree.shape[i][j],reset);
+            }else if (tree.shape[i][j]=='/'|| tree.shape[i][j]=='\\'){
+                printf("%s%c%s",g,tree.shape[i][j],reset);
+            }else{
+                printf("%c",tree.shape[i][j]);
+            }
+        }
+        printf("\n");
+    }
+
+}
 
 
 int get_terminal_size(int *width, int *height) {
@@ -48,7 +106,7 @@ int get_terminal_size(int *width, int *height) {
 int main (int argc, char *argv[]) {
 
     if (argc >1 && strcmp(argv[1], "--version")==0) {
-        printf("Version 0.0.1\n");
+        printf("Version 0.0.2\n");
         return 0;
     }
 
@@ -75,13 +133,12 @@ int main (int argc, char *argv[]) {
     }
 
     int count = 30;
-
+    
     if (argc >1) {
     count = atoi(argv[1]);
     if (count <= 0) {
         count = 30;
     } }
-
 
     srand(time(NULL));
     int w,h;
@@ -100,8 +157,10 @@ int main (int argc, char *argv[]) {
         snowflakes[i].x = rand() % w;
         snowflakes[i].y = rand() % h;
     }
+
     while(1){
         system("cls");
+        draw_tree(w,h);
     for (int i = 0; i < count; i++){
         snowflakes[i].y++;
         printf("\033[%d;%dH", snowflakes[i].y + 1, snowflakes[i].x + 1);
@@ -111,7 +170,8 @@ int main (int argc, char *argv[]) {
         snowflakes[i].x = rand() % w;
         snowflakes[i].y++;
      }
-    }
+        
+    }   
     }
     
     return 0;
